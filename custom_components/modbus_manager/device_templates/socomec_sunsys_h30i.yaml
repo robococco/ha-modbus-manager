@@ -1,0 +1,161 @@
+# Socomec SUNSYS H30i single-phase PV inverter
+# Community-contributed template based on field reads from a SUNSYS H30i.
+# Register references in the documentation are written as 4xxxx numbers.
+# The template addresses below are zero-based offsets: 40001 = offset 0.
+# Modbus function: FC03 (holding registers), unit/slave ID 1.
+# Read conservatively: one register per request, with a delay between requests.
+
+name: "Socomec SUNSYS H30i"
+display_name: "Socomec SUNSYS H30i"
+description: "Read-only monitoring template for the Socomec SUNSYS H30i single-phase PV inverter."
+manufacturer: "Socomec"
+model: "SUNSYS H30i"
+version: 1.0.0
+default_prefix: "SUNSYS_H30i"
+default_slave_id: 1
+type: "solar_inverter"
+
+sensors:
+  - name: "AC Active Power"
+    unique_id: "ac_active_power"
+    address: 87
+    input_type: "holding"
+    data_type: "uint16"
+    unit_of_measurement: "W"
+    device_class: "power"
+    state_class: "measurement"
+    scan_group: slow
+
+  - name: "AC Reactive Power"
+    unique_id: "ac_reactive_power"
+    address: 88
+    input_type: "holding"
+    data_type: "int16"
+    unit_of_measurement: "var"
+    state_class: "measurement"
+    scan_group: slow
+
+  - name: "AC Apparent Power"
+    unique_id: "ac_apparent_power"
+    address: 89
+    input_type: "holding"
+    data_type: "uint16"
+    unit_of_measurement: "VA"
+    state_class: "measurement"
+    scan_group: slow
+
+  - name: "AC Power Factor"
+    unique_id: "ac_power_factor"
+    address: 90
+    input_type: "holding"
+    data_type: "uint16"
+    scale: 0.01
+    state_class: "measurement"
+    scan_group: slow
+
+  - name: "AC Voltage"
+    unique_id: "ac_voltage"
+    address: 81
+    input_type: "holding"
+    data_type: "uint16"
+    scale: 0.1
+    unit_of_measurement: "V"
+    device_class: "voltage"
+    state_class: "measurement"
+    scan_group: slow
+
+  - name: "AC Frequency"
+    unique_id: "ac_frequency"
+    address: 80
+    input_type: "holding"
+    data_type: "uint16"
+    scale: 0.1
+    unit_of_measurement: "Hz"
+    device_class: "frequency"
+    state_class: "measurement"
+    scan_group: slow
+
+  - name: "PV Input Power"
+    unique_id: "pv_input_power"
+    address: 97
+    input_type: "holding"
+    data_type: "uint16"
+    unit_of_measurement: "W"
+    device_class: "power"
+    state_class: "measurement"
+    scan_group: slow
+
+  - name: "PV Current"
+    unique_id: "pv_current"
+    address: 98
+    input_type: "holding"
+    data_type: "uint16"
+    scale: 0.1
+    unit_of_measurement: "A"
+    device_class: "current"
+    state_class: "measurement"
+    scan_group: slow
+
+  - name: "PV Voltage"
+    unique_id: "pv_voltage"
+    address: 121
+    input_type: "holding"
+    data_type: "uint16"
+    unit_of_measurement: "V"
+    device_class: "voltage"
+    state_class: "measurement"
+    scan_group: slow
+
+  - name: "Inverter Internal Temperature"
+    unique_id: "inverter_internal_temperature"
+    address: 100
+    input_type: "holding"
+    data_type: "int16"
+    unit_of_measurement: "°C"
+    device_class: "temperature"
+    state_class: "measurement"
+    scan_group: slow
+
+  - name: "Daily Energy"
+    unique_id: "daily_energy"
+    address: 151
+    input_type: "holding"
+    data_type: "uint16"
+    scale: 0.001
+    unit_of_measurement: "kWh"
+    device_class: "energy"
+    state_class: "total_increasing"
+    scan_group: slow
+
+  - name: "Daily Runtime"
+    unique_id: "daily_runtime"
+    address: 146
+    input_type: "holding"
+    data_type: "uint16"
+    unit_of_measurement: "min"
+    state_class: "measurement"
+    scan_group: slow
+
+  - name: "Lifetime Runtime"
+    unique_id: "lifetime_runtime"
+    address: 147
+    input_type: "holding"
+    data_type: "uint16"
+    unit_of_measurement: "h"
+    state_class: "total_increasing"
+    scan_group: slow
+
+  - name: "Operating State"
+    unique_id: "operating_state"
+    address: 32
+    input_type: "holding"
+    data_type: "uint16"
+    scan_group: slow
+
+  - name: "Operating Status Flags"
+    unique_id: "operating_status_flags"
+    address: 33
+    input_type: "holding"
+    data_type: "uint16"
+    entity_category: "diagnostic"
+    scan_group: slow
