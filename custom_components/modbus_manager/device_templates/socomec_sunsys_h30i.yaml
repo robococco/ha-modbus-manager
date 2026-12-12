@@ -1,0 +1,219 @@
+# Socomec SUNSYS H30i single-phase PV inverter
+# Community-contributed, read-only template based on field reads from one H30i.
+# Register numbers in the documentation use 4xxxx notation; template addresses
+# are zero-based offsets: offset = documented register - 40001.
+# FC03 holding registers, Modbus unit/slave ID 1.
+#
+# The tested RS485 gateway required conservative polling: configure
+# "Wait between requests" to 500 ms and avoid other simultaneous Modbus clients.
+
+name: "Socomec SUNSYS H30i"
+display_name: "Socomec SUNSYS H30i"
+description: "Read-only monitoring template for the Socomec SUNSYS H30i single-phase PV inverter."
+manufacturer: "Socomec"
+model: "SUNSYS H30i"
+version: 1.0.1
+default_prefix: "SUNSYS_H30i"
+default_slave_id: 1
+type: "solar_inverter"
+
+sensors:
+  # Operating state and diagnostic status
+  - name: "Operating State"
+    unique_id: "operating_state"
+    address: 32
+    input_type: "holding"
+    data_type: "uint16"
+    scan_group: medium
+
+  - name: "Operating Status Flags"
+    unique_id: "operating_status_flags"
+    address: 33
+    input_type: "holding"
+    data_type: "uint16"
+    entity_category: "diagnostic"
+    scan_group: medium
+
+  - name: "System Status Word"
+    unique_id: "system_status_word"
+    address: 36
+    input_type: "holding"
+    data_type: "uint16"
+    entity_category: "diagnostic"
+    scan_group: slow
+
+  # AC output telemetry
+  - name: "AC Frequency"
+    unique_id: "ac_frequency"
+    address: 80
+    input_type: "holding"
+    data_type: "uint16"
+    scale: 0.1
+    unit_of_measurement: "Hz"
+    device_class: "frequency"
+    state_class: "measurement"
+    scan_group: medium
+
+  - name: "AC Voltage"
+    unique_id: "ac_voltage"
+    address: 81
+    input_type: "holding"
+    data_type: "uint16"
+    scale: 0.1
+    unit_of_measurement: "V"
+    device_class: "voltage"
+    state_class: "measurement"
+    scan_group: medium
+
+  - name: "AC Output Current"
+    unique_id: "ac_output_current"
+    address: 84
+    input_type: "holding"
+    data_type: "uint16"
+    scale: 0.1
+    unit_of_measurement: "A"
+    device_class: "current"
+    state_class: "measurement"
+    scan_group: medium
+
+  - name: "AC Active Power"
+    unique_id: "ac_active_power"
+    address: 87
+    input_type: "holding"
+    data_type: "uint16"
+    unit_of_measurement: "W"
+    device_class: "power"
+    state_class: "measurement"
+    scan_group: fast
+
+  - name: "AC Reactive Power"
+    unique_id: "ac_reactive_power"
+    address: 88
+    input_type: "holding"
+    data_type: "int16"
+    unit_of_measurement: "var"
+    scan_group: medium
+
+  - name: "AC Apparent Power"
+    unique_id: "ac_apparent_power"
+    address: 89
+    input_type: "holding"
+    data_type: "uint16"
+    unit_of_measurement: "VA"
+    scan_group: medium
+
+  - name: "AC Power Factor"
+    unique_id: "ac_power_factor"
+    address: 90
+    input_type: "holding"
+    data_type: "uint16"
+    scale: 0.01
+    state_class: "measurement"
+    scan_group: medium
+
+  # PV DC input
+  - name: "Insulation Resistance"
+    unique_id: "insulation_resistance"
+    address: 96
+    input_type: "holding"
+    data_type: "uint16"
+    unit_of_measurement: "kΩ"
+    entity_category: "diagnostic"
+    scan_group: slow
+
+  - name: "PV Input Power"
+    unique_id: "pv_input_power"
+    address: 97
+    input_type: "holding"
+    data_type: "uint16"
+    unit_of_measurement: "W"
+    device_class: "power"
+    state_class: "measurement"
+    scan_group: fast
+
+  - name: "PV Current"
+    unique_id: "pv_current"
+    address: 98
+    input_type: "holding"
+    data_type: "uint16"
+    scale: 0.1
+    unit_of_measurement: "A"
+    device_class: "current"
+    state_class: "measurement"
+    scan_group: medium
+
+  - name: "Inverter Internal Temperature"
+    unique_id: "inverter_internal_temperature"
+    address: 100
+    input_type: "holding"
+    data_type: "int16"
+    unit_of_measurement: "°C"
+    device_class: "temperature"
+    state_class: "measurement"
+    scan_group: slow
+
+  - name: "PV Voltage"
+    unique_id: "pv_voltage"
+    address: 121
+    input_type: "holding"
+    data_type: "uint16"
+    unit_of_measurement: "V"
+    device_class: "voltage"
+    state_class: "measurement"
+    scan_group: medium
+
+  # Energy and runtime counters
+  - name: "Daily Runtime"
+    unique_id: "daily_runtime"
+    address: 146
+    input_type: "holding"
+    data_type: "uint16"
+    unit_of_measurement: "min"
+    state_class: "measurement"
+    scan_group: slow
+
+  - name: "Lifetime Runtime"
+    unique_id: "lifetime_runtime"
+    address: 147
+    input_type: "holding"
+    data_type: "uint16"
+    unit_of_measurement: "h"
+    state_class: "total_increasing"
+    scan_group: slow
+
+  - name: "Lifetime Energy"
+    unique_id: "lifetime_energy"
+    address: 149
+    input_type: "holding"
+    data_type: "uint32"
+    count: 2
+    byte_order: "big"
+    swap: "none"
+    scale: 0.001
+    precision: 3
+    unit_of_measurement: "kWh"
+    device_class: "energy"
+    state_class: "total_increasing"
+    scan_group: slow
+
+  - name: "Daily Energy"
+    unique_id: "daily_energy"
+    address: 151
+    input_type: "holding"
+    data_type: "uint16"
+    scale: 0.001
+    precision: 3
+    unit_of_measurement: "kWh"
+    device_class: "energy"
+    state_class: "total_increasing"
+    scan_group: slow
+
+  - name: "Historical Peak Power"
+    unique_id: "historical_peak_power"
+    address: 153
+    input_type: "holding"
+    data_type: "uint16"
+    unit_of_measurement: "W"
+    device_class: "power"
+    state_class: "measurement"
+    scan_group: slow
